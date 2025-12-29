@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPL ID LEGACY ARCHIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #4facfe; --bg: #02040a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: var(--bg); color: #fff; font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden; transition: 0.5s;
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+
+        .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); z-index: 1; pointer-events: none; backdrop-filter: blur(10px); }
+        .main-wrapper { position: relative; z-index: 10; width: 100%; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-30px); filter: blur(10px); } to { opacity: 1; transform: translateX(0); filter: blur(0); } }
+
+        .header { text-align: center; padding: 100px 20px 60px; animation: slideIn 0.8s ease; }
+        .header img { width: 220px; filter: drop-shadow(0 0 30px var(--primary)); margin-bottom: 20px; }
+        .header h1 { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; letter-spacing: 15px; color: var(--primary); text-shadow: 0 0 20px var(--primary); }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 25px 100px; display: flex; flex-direction: column; gap: 20px; }
+        
+        .team-card {
+            position: relative; overflow: hidden;
+            display: flex; align-items: center; 
+            background: linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px;
+            cursor: pointer; transition: 0.4s; animation: slideIn 0.5s ease both;
+        }
+        
+        .team-card::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 6px; background: var(--primary); }
+        .team-card:hover { transform: scale(1.03) translateX(15px); background: rgba(255, 255, 255, 0.12); border-color: var(--primary); box-shadow: 0 0 30px rgba(79, 172, 254, 0.3); }
+
+        .team-card img { width: 90px; height: 90px; object-fit: contain; margin-right: 35px; }
+        .team-card h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; letter-spacing: 2px; }
+
+        #detail-page, #news-page { display: none; padding: 80px 20px; max-width: 800px; margin: 0 auto; animation: slideIn 0.5s ease; }
+
+        .options-list { display: flex; flex-direction: column; gap: 15px; margin-top: 40px; }
+        .opt-item { 
+            background: rgba(0, 0, 0, 0.8); padding: 25px; border-radius: 15px; 
+            border: 1px solid rgba(255,255,255,0.1); border-left: 8px solid var(--primary); 
+            cursor: pointer; transition: 0.3s; font-family: 'Orbitron', sans-serif; font-size: 1.1rem;
+        }
+        .opt-item:hover { background: var(--primary); color: #000; transform: translateX(20px); box-shadow: 0 0 30px var(--primary); font-weight: 900; }
+
+        .news-box { 
+            background: rgba(5, 5, 10, 0.98); padding: 50px; border-radius: 30px; 
+            border: 2px solid var(--primary); line-height: 2.2; font-size: 1.3rem;
+            box-shadow: 0 0 50px rgba(0,0,0,1);
+        }
+        .news-box h2 { font-family: 'Orbitron', sans-serif; margin-bottom: 30px; border-bottom: 2px solid var(--primary); padding-bottom: 15px; font-size: 1.8rem; color: var(--primary); }
+
+        .btn-back { 
+            display: inline-block; padding: 15px 40px; border: 2px solid var(--primary); 
+            border-radius: 100px; color: #fff; font-family: 'Orbitron', sans-serif; font-size: 0.9rem;
+            cursor: pointer; margin-bottom: 40px; background: rgba(0,0,0,0.7); transition: 0.3s;
+        }
+        .btn-back:hover { background: var(--primary); color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="main-wrapper">
+    <div id="home-page">
+        <div class="header">
+            <img src="https://upload.wikimedia.org/wikipedia/id/thumb/d/d4/MPL_Indonesia_Logo.svg/1200px-MPL_Indonesia_Logo.svg.png">
+            <h1>LEGACY ARCHIVE</h1>
+        </div>
+        <div class="container" id="teamList"></div>
+    </div>
+
+    <div id="detail-page">
+        <div class="btn-back" onclick="goHome()">← KEMBALI KE DAFTAR</div>
+        <div style="text-align: center; margin-bottom: 60px;">
+            <img id="d-logo" style="width: 180px; filter: drop-shadow(0 0 30px var(--primary));">
+            <h2 id="d-name" style="font-family: 'Orbitron', sans-serif; font-size: 4rem; margin-top: 15px;"></h2>
+        </div>
+        <div class="options-list">
+            <div class="opt-item" onclick="openNews('prestasi')">🏆 PRESTASI TERBAIK</div>
+            <div class="opt-item" onclick="openNews('sejarah')">📜 SEJARAH TIM</div>
+            <div class="opt-item" onclick="openNews('roster')">👥 ROSTER IKONIK</div>
+            <div class="opt-item" onclick="openNews('momen')">🔥 MOMEN EMAS</div>
+            <div class="opt-item" onclick="openNews('fakta')">⚡ FAKTA UNIK</div>
+        </div>
+    </div>
+
+    <div id="news-page">
+        <div class="btn-back" onclick="goDetail()">← KEMBALI</div>
+        <div class="news-box">
+            <h2 id="n-title"></h2>
+            <div id="n-text"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const allTeams = [
+    {
+        name: "ONIC ESPORTS",
+        logo: "https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/ONIC_Esports_logo.svg/1200px-ONIC_Esports_logo.svg.png",
+        color: "#ffff00",
+        poster: "https://wallpapercave.com/wp/wp11894901.jpg",
+        prestasi: "<b>RAJANYA GALAXY:</b> Pemegang rekor 4x juara berturut-turut MPL ID. Juara MSC 2019 & 2023, serta Juara ESL Snapdragon.",
+        sejarah: "Berawal dari 'Sensation' Season 2, ONIC menjelma menjadi tim paling stabil dan profesional di skena MLBB dunia.",
+        roster: "<b>IKONIK:</b> Udil, Antimage, Psychoo, Sasa, Drian (5 Kage) & Kairi, Sanz, Kiboy, CW, Butsss.",
+        momen: "Keberhasilan meraih Grand Slam di tahun 2023 dengan memenangkan semua turnamen yang diikuti.",
+        fakta: "Satu-satunya tim yang pernah menjuarai MPL tanpa kalah sekalipun dalam satu musim penuh."
+    },
+    {
+        name: "RRQ HOSHI",
+        logo: "https://upload.wikimedia.org/wikipedia/id/e/e0/Team_RRQ_Logo.png",
+        color: "#ffa500",
+        poster: "https://r4.wallpaperflare.com/wallpaper/793/112/573/esports-team-rrq-logo-wallpaper-9bc8665da11a0df920ec086fb0d14f6e.jpg",
+        prestasi: "<b>KING OF KINGS:</b> Kolektor 4 trofi MPL Indonesia. Tim yang paling sering masuk ke babak Grand Final dalam sejarah liga.",
+        sejarah: "Pionir esports Indonesia yang memiliki sejarah panjang sejak turnamen komunitas hingga liga profesional franchise.",
+        roster: "<b>IKONIK:</b> Lemon, Tuturu, Liam, Vyn, R7, Alberttt, Xinnn.",
+        momen: "Kemenangan Back-to-Back di Season 5 dan 6 yang mengukuhkan dominasi 'Raja dari Segala Raja'.",
+        fakta: "Basis fans RRQ Kingdom adalah yang terbesar dan paling militan di seluruh Asia Tenggara."
+    },
+    {
+        name: "EVOS GLORY",
+        logo: "https://upload.wikimedia.org/wikipedia/id/thumb/d/d3/EVOS_Esports_Logo.svg/1200px-EVOS_Esports_Logo.svg.png",
+        color: "#4facfe",
+        poster: "https://wallpaperaccess.com/full/3561633.jpg",
+        prestasi: "<b>WORLD CHAMPION:</b> Juara M1 World Championship. Pemegang 2 gelar juara MPL ID dan Juara IESF World Championship.",
+        sejarah: "Organisasi multinasional yang melahirkan legenda-legenda MLBB dan rival abadi dari RRQ.",
+        roster: "<b>ROSTER WORLD:</b> Wannn, Oura, REKT, Luminaire, Donkey.",
+        momen: "Momen pengangkatan piala M1 di Malaysia yang menjadi kebanggaan tertinggi MLBB Indonesia.",
+        fakta: "Tim pertama yang memiliki skin eksklusif juara dunia di dalam game Mobile Legends (Harith)."
+    },
+    {
+        name: "LIQUID ID",
+        logo: "https://upload.wikimedia.org/wikipedia/en/thumb/f/f7/Team_Liquid_logo.svg/1200px-Team_Liquid_logo.svg.png",
+        color: "#000080",
+        poster: "https://images.wallpapersden.com/image/download/team-liquid-esports-logo_bWlpZmqUmZqaraWkpJRmbmdlrWZlbWU.jpg",
+        prestasi: "<b>GLOBAL ENTRY:</b> Juara MPL ID Season 14. Organisasi global pertama yang sukses menaklukkan liga Indonesia.",
+        sejarah: "Hasil evolusi dan akuisisi dari tim Aura Fire oleh Team Liquid, membawa infrastruktur kelas dunia.",
+        roster: "<b>IKONIK:</b> Yawi, Aran, Gugun, Yehezkiel, Kabuki.",
+        momen: "Dominasi mutlak di musim debutnya yang langsung merusak dominasi tim-tim lama.",
+        fakta: "Memiliki standar manajemen dan fasilitas latihan paling modern setara tim olahraga profesional."
+    },
+    {
+        name: "BIGETRON ALPHA",
+        logo: "https://upload.wikimedia.org/wikipedia/en/2/2a/Bigetron_Esports_logo.png",
+        color: "#ff0000",
+        poster: "https://r4.wallpaperflare.com/wallpaper/348/318/739/esports-team-bigetron-esports-logo-wallpaper-7958661d916a9d79304c081fb0d14f6e.jpg",
+        prestasi: "<b>RED ROBOTS:</b> Runner Up MPL S7. Raja Regular Season yang selalu tampil dominan di fase liga.",
+        sejarah: "Klub dengan sistem pembinaan pemain muda terbaik yang terus memproduksi talenta bintang.",
+        roster: "<b>IKONIK:</b> Kyy, Branz, Super Kenn, Maxxx, Moreno.",
+        momen: "Perjalanan luar biasa di Season 7 di mana mereka hampir menjadi juara dengan roster penuh pemain lokal.",
+        fakta: "Divisi ladies-nya (BTR Era) adalah tim paling dominan di dunia dengan lebih dari 20 trofi beruntun."
+    },
+    {
+        name: "ALTER EGO",
+        logo: "https://upload.wikimedia.org/wikipedia/id/c/c5/Alter_Ego_Esports_logo.png",
+        color: "#ff4444",
+        poster: "https://wallpapercave.com/wp/wp9298285.jpg",
+        prestasi: "<b>THE INVINCIBLES:</b> Juara MPL Invitational dan Runner Up MPL S6.",
+        sejarah: "Tim yang menjunjung tinggi semangat kekeluargaan dan dikenal dengan gaya main agresif.",
+        roster: "<b>IKONIK:</b> Udil, Celiboy, Ahmad, LeoMurphy, Pai.",
+        momen: "Grand Final Season 6 melawan RRQ yang dianggap sebagai pertandingan MLBB terbaik sepanjang masa.",
+        fakta: "Tim pertama yang menjuarai turnamen internasional dengan rekor 100% winrate tanpa kalah 1 game pun."
+    },
+    {
+        name: "GEEK FAM",
+        logo: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Geek_Fam_Logo.png",
+        color: "#ffffff",
+        poster: "https://pbs.twimg.com/media/F8E4pPva0AA_U_v.jpg",
+        prestasi: "<b>DARK HORSE:</b> Runner Up MPL S12 dan wakil Indonesia di ajang M5 World Championship.",
+        sejarah: "Bangkit dari dasar klasemen selama bertahun-tahun hingga menjadi penantang gelar juara.",
+        roster: "<b>IKONIK:</b> Baloyskie, Caderaa, Aboy, Nnael, Luke.",
+        momen: "Momen keberhasilan mereka menembus final Season 12 yang mengharukan seluruh komunitas.",
+        fakta: "Baloyskie diakui sebagai salah satu kapten dan pengatur strategi (Mastermind) terbaik di Asia."
+    },
+    {
+        name: "DEWA UNITED",
+        logo: "https://upload.wikimedia.org/wikipedia/id/7/7b/Dewa_United_Esports_logo.png",
+        color: "#daa520",
+        poster: "https://pbs.twimg.com/media/F0vR9-4acAAnX4U.jpg",
+        prestasi: "<b>NEW ELITE:</b> Pendatang baru di era franchise yang konsisten bersaing di papan tengah dan atas.",
+        sejarah: "Organisasi olahraga besar yang membawa kedisiplinan atlet fisik ke dalam dunia esport.",
+        roster: "<b>IKONIK:</b> Watt, Rey, Shipero, Kimura.",
+        momen: "Keberhasilan mereka langsung lolos ke playoff di musim pertama bergabung dengan MPL.",
+        fakta: "Memiliki fasilitas asrama dan pusat pelatihan paling megah bagi para pemainnya."
+    },
+    {
+        name: "REBELLION ZION",
+        logo: "https://upload.wikimedia.org/wikipedia/id/1/1d/Rebellion_Esports_Logo.png",
+        color: "#4169e1",
+        poster: "https://pbs.twimg.com/media/F0T8L_yaQAInr5_.jpg",
+        prestasi: "<b>GIANT SLAYER:</b> Tim yang paling ditakuti oleh tim besar karena sering memberikan kejutan di liga.",
+        sejarah: "Membuktikan bahwa talenta lokal tanpa pemain bintang besar bisa bersaing di level tertinggi.",
+        roster: "<b>IKONIK:</b> Swaylow, Audycs, Fearless, Haiz.",
+        momen: "Kemenangan beruntun melawan RRQ dan ONIC yang menghancurkan prediksi semua analis.",
+        fakta: "Sering melahirkan meta hero unik yang akhirnya diikuti oleh tim-tim luar negeri."
+    },
+    {
+        name: "AURA FIRE",
+        logo: "https://upload.wikimedia.org/wikipedia/id/3/30/Aura_Esports_Logo.png",
+        color: "#ff4500",
+        poster: "https://pbs.twimg.com/media/FPs5zTNaQAEu5W5.jpg",
+        prestasi: "<b>FIRE KING:</b> Juara Piala Presiden Esport 2021 dan peringkat 3 MPL ID S9.",
+        sejarah: "Tim yang paling dicintai karena transformasi mereka dari 'zero to hero'.",
+        roster: "<b>IKONIK:</b> God1va, High, Kabuki, Facehugger, Fluffy.",
+        momen: "Kebangkitan 'Api' di Season 8 yang mengakhiri winstreak buruk selama dua musim sebelumnya.",
+        fakta: "Pionir strategi Tank Jungler yang sempat mengguncang dunia MLBB."
+    },
+    {
+        name: "AEROWOLF",
+        logo: "https://upload.wikimedia.org/wikipedia/id/1/17/Genflix_Aerowolf_logo.png",
+        color: "#32cd32",
+        poster: "https://pbs.twimg.com/media/E0X7oY4VkAEFp9f.jpg",
+        prestasi: "<b>THE LAST WOLVES:</b> Peringkat 3 MPL S7. Tim dengan mental petarung paling gigih.",
+        sejarah: "Dikenal sebagai tim pembunuh raksasa yang selalu menyulitkan tim-tim di papan atas.",
+        roster: "<b>IKONIK:</b> Clayyy, Watt, Rinazmi, Bottle, Fredoqt.",
+        momen: "Perlawanan heroik di Playoff Season 7 di tengah krisis manajemen tim.",
+        fakta: "Hampir seluruh pemainnya kini menjadi kapten di tim-tim besar lainnya."
+    },
+    {
+        name: "LOUVRE",
+        logo: "https://img.icons8.com/color/512/shield.png",
+        color: "#ffffff",
+        poster: "https://pbs.twimg.com/media/D8_UuSOU8AE3_lF.jpg",
+        prestasi: "<b>TRIPLE RUNNER UP:</b> Runner Up MPL S3, MSC 2019, dan Piala Presiden 2019.",
+        sejarah: "Rival terberat ONIC Kage yang berisi pemain-pemain dengan mekanik luar biasa.",
+        roster: "<b>IKONIK:</b> Kido, Marsha, Watt, Jeel, Yor.",
+        momen: "Pertandingan All-Indonesian Final di MSC 2019 Filipina.",
+        fakta: "Tim paling populer di tahun 2019 dengan gaya bermain yang sangat menghibur."
+    },
+    {
+        name: "TEAM NXL",
+        logo: "https://img.icons8.com/color/512/medal.png",
+        color: "#ffffff",
+        poster: "https://pbs.twimg.com/media/DX9Y_lXV4AAJ7bT.jpg",
+        prestasi: "<b>FIRST CHAMPION:</b> Juara MPL Indonesia Season 1.",
+        sejarah: "Tim underdog yang menciptakan sejarah dengan mengalahkan RRQ di final pertama.",
+        roster: "<b>IKONIK:</b> LJ, Watt, G, Billy, Rave.",
+        momen: "Momen pengangkatan trofi pertama dalam sejarah liga MLBB profesional Indonesia.",
+        fakta: "LJ adalah satu-satunya pemain dari tim ini yang berhasil meraih 4 gelar MPL setelahnya."
+    },
+    {
+        name: "SAINTS INDO",
+        logo: "https://img.icons8.com/color/512/star.png",
+        color: "#ffd700",
+        poster: "https://pbs.twimg.com/media/DC09tL5VwAEFkC_.jpg",
+        prestasi: "<b>LEGENDARY CLAN:</b> Juara MSC Indonesia 2017.",
+        sejarah: "Klan paling legendaris yang menjadi akar berdirinya komunitas kompetitif MLBB di Indonesia.",
+        roster: "<b>IKONIK:</b> Daylen, JessNoLimit, Oura, Hinelle.",
+        momen: "Turnamen MSC pertama yang memperkenalkan bintang-bintang awal MLBB ke publik.",
+        fakta: "Hampir semua YouTuber MLBB besar mengawali karir mereka di klan Saints Indo."
+    },
+    {
+        name: "ELITE 8",
+        logo: "https://img.icons8.com/color/512/trophy.png",
+        color: "#00ff00",
+        poster: "https://pbs.twimg.com/media/DFm9301VwAE6S8Z.jpg",
+        prestasi: "<b>ASIA REPRESENTATIVE:</b> Wakil Indonesia di ajang MSC 2017.",
+        sejarah: "Tim yang dikenal dengan kedisiplinan dan strategi taktis paling rapi di era awal.",
+        roster: "<b>IKONIK:</b> Spade, Fabiens, Eiduart.",
+        momen: "Pertandingan kelas internasional pertama yang diselenggarakan di mall besar Jakarta.",
+        fakta: "Eiduart kemudian menjadi sosok penting di balik manajemen tim ONIC di masa awal."
+    },
+    {
+        name: "NAVI",
+        logo: "https://upload.wikimedia.org/wikipedia/en/thumb/a/ac/Natus_Vincere_logo.svg/1200px-Natus_Vincere_logo.svg.png",
+        color: "#ffff00",
+        poster: "https://images.alphacoders.com/267/267924.jpg",
+        prestasi: "<b>CIS POWER:</b> Tim internasional ikonik yang sempat mengguncang panggung M-Series.",
+        sejarah: "Upaya brand global untuk mendominasi skena Mobile Legends di luar Asia Tenggara.",
+        roster: "<b>IKONIK:</b> Sunset Lover, Sawo, Lil.",
+        momen: "Kemenangan mengejutkan mereka atas tim-tim SEA di ajang M3.",
+        fakta: "Satu-satunya tim di arsip ini yang bukan berasal dari organisasi lokal Indonesia."
+    }
+];
+
+let selectedIdx = 0;
+
+function renderTeams() {
+    const list = document.getElementById('teamList');
+    list.innerHTML = "";
+    allTeams.forEach((team, i) => {
+        list.innerHTML += `
+            <div class="team-card" style="animation-delay: ${i*0.05}s" onclick="openTeam(${i})">
+                <img src="${team.logo}">
+                <div>
+                    <h2>${team.name}</h2>
+                    <p style="color: var(--primary); font-size: 0.9rem; letter-spacing: 5px; opacity: 0.7;">LEGACY RECORD</p>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function openTeam(idx) {
+    selectedIdx = idx;
+    const team = allTeams[idx];
+    document.body.style.backgroundImage = `url('${team.poster}')`;
+    document.documentElement.style.setProperty('--primary', team.color);
+    document.getElementById("d-name").innerText = team.name;
+    document.getElementById("d-logo").src = team.logo;
+    document.getElementById("home-page").style.display = "none";
+    document.getElementById("detail-page").style.display = "block";
+    window.scrollTo(0,0);
+}
+
+function openNews(type) {
+    const team = allTeams[selectedIdx];
+    document.getElementById("n-title").innerText = type.toUpperCase().replace('_', ' ');
+    document.getElementById("n-text").innerHTML = team[type];
+    document.getElementById("detail-page").style.display = "none";
+    document.getElementById("news-page").style.display = "block";
+    window.scrollTo(0,0);
+}
+
+function goHome() {
+    document.body.style.backgroundImage = "none";
+    document.documentElement.style.setProperty('--primary', '#4facfe');
+    document.getElementById("detail-page").style.display = "none";
+    document.getElementById("home-page").style.display = "block";
+}
+
+function goDetail() {
+    document.getElementById("news-page").style.display = "none";
+    document.getElementById("detail-page").style.display = "block";
+}
+
+renderTeams();
+</script>
+</body>
+</html>
